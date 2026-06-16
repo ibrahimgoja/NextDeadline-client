@@ -1,16 +1,45 @@
-# React + Vite
+# NextDeadline Client
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## About
 
-Currently, two official plugins are available:
+NextDeadline is a full-stack web application that helps university students and instructors manage semesters, courses, assignments, and deadlines in one place. This repository contains the **front-end** built with React.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Description
 
-## React Compiler
+NextDeadline provides role-based dashboards for students and instructors. Students can organize academic terms, enroll in courses, track assignment progress on a Kanban board, view deadlines on a calendar, and manage personal tasks. Instructors can create courses, publish assignments and materials, and monitor student activity. The dashboard also displays a daily motivational quote fetched from an external API.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## User Requirements
 
-## Expanding the ESLint configuration
+### Student
+- Register and log in with a student account
+- Create, view, and delete semesters
+- Enroll in courses within a semester
+- View dashboard stats, upcoming deadlines, and course progress
+- Track assignment status (To Do, In Progress, Completed)
+- View deadlines on a calendar and manage tasks within courses
+- View a daily motivational quote on the dashboard
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Instructor
+- Register and log in with an instructor account
+- Create, view, and delete courses
+- Add, edit, and delete assignments and course materials
+- View instructor dashboard with course and student statistics
+- View a daily motivational quote on the dashboard
+
+## Technologies
+
+- React 19
+- Vite 8
+- React Router 7
+- Bootstrap 5 & React Bootstrap
+- Lucide React
+
+## Getting Started
+
+```bash
+cd NextDeadline-client
+npm install
+npm run dev
+```
+
+The app runs on `http://localhost:5173`. Make sure the [NextDeadline API](../NextDeadline-api) is running on port 3000 before using the application.

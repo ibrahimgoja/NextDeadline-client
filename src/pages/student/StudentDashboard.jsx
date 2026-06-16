@@ -7,6 +7,7 @@ import UpcomingDeadlines from '../../components/UpcomingDeadlines';
 import OverallProgress from '../../components/OverallProgress';
 import CourseProgressSection from '../../components/CourseProgressSection';
 import RecentAssignments from '../../components/RecentAssignments';
+import MotivationalQuote from '../../components/MotivationalQuote';
 import '../../css/StudentDashboard.css';
 
 export default function StudentDashboard({ user }) {
@@ -98,6 +99,7 @@ export default function StudentDashboard({ user }) {
   return (
     <div className="dashboard figma-page">
       <DashboardGreeting name={user.name} />
+      <MotivationalQuote userId={user.id} />
       <StatCards statCards={statCards} />
       <div className="deadlines-overall-container">
         <UpcomingDeadlines items={upcomingDeadlines} />
