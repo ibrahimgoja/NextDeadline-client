@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Form, Button, Alert } from 'react-bootstrap';
 import { AlertCircle } from 'lucide-react';
 import RoleSelector from './RoleSelector';
+import { apiUrl } from '../api';
 
 export default function RegisterForm({ onLogin }) {
   const navigate = useNavigate();
@@ -27,7 +28,7 @@ export default function RegisterForm({ onLogin }) {
     }
     setLoading(true);
     try {
-      const res = await fetch('/api/auth/signup', {
+      const res = await fetch(apiUrl('/api/auth/signup'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password, name, role }),

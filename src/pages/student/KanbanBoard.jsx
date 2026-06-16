@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Button, Badge } from 'react-bootstrap';
 import { formatDate, isPast, isValid, matchId } from '../../components/dateUtils';
+import { apiUrl } from '../../api';
 
 const STATUSES = ['To Do', 'In Progress', 'Completed'];
 
@@ -14,7 +15,7 @@ export default function KanbanBoard({ user, onNotify }) {
   const [dragOverStatus, setDragOverStatus] = useState(null);
 
   const fetchData = async () => {
-    const res = await fetch('/api/data', {
+    const res = await fetch(apiUrl('/api/data'), {
       headers: { 'X-User-Id': String(user.id) },
     });
     const data = await res.json();
@@ -29,7 +30,7 @@ export default function KanbanBoard({ user, onNotify }) {
   }, []);
 
   const updateAssignmentProgress = async (assignmentId, status) => {
-    await fetch(`/api/progress/${assignmentId}`, {
+    await fetch(apiUrl(`/api/progress/${assignmentId}`), {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',

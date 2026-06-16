@@ -3,6 +3,7 @@ import { useParams, useNavigate, Link } from 'react-router-dom';
 import { Button, Modal, Form } from 'react-bootstrap';
 import { matchId } from '../../components/dateUtils';
 import SemesterCourseCard from '../../components/SemesterCourseCard';
+import { apiUrl } from '../../api';
 import '../../css/Semesters.css';
 
 export default function SemesterDetails({ user, onNotify }) {
@@ -16,7 +17,7 @@ export default function SemesterDetails({ user, onNotify }) {
   const [selectedCourse, setSelectedCourse] = useState('');
 
   const fetchData = async () => {
-    const res = await fetch('/api/data', {
+    const res = await fetch(apiUrl('/api/data'), {
       headers: { 'X-User-Id': String(user.id) },
     });
     const data = await res.json();
@@ -31,7 +32,7 @@ export default function SemesterDetails({ user, onNotify }) {
   }, []);
 
   const enrollInCourse = async (courseId, semesterId) => {
-    await fetch('/api/enrollments', {
+    await fetch(apiUrl('/api/enrollments'), {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -43,7 +44,7 @@ export default function SemesterDetails({ user, onNotify }) {
   };
 
   const unenrollFromCourse = async (courseId, semesterId) => {
-    await fetch(`/api/enrollments/course/${courseId}/semester/${semesterId}`, {
+    await fetch(apiUrl(`/api/enrollments/course/${courseId}/semester/${semesterId}`), {
       method: 'DELETE',
       headers: { 'X-User-Id': String(user.id) },
     });

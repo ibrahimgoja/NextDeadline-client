@@ -5,6 +5,7 @@ import { matchId } from '../../components/dateUtils';
 import CreateSemesterModal from '../../components/CreateSemesterModal';
 import SemesterCard from '../../components/SemesterCard';
 import SemestersEmpty from '../../components/SemestersEmpty';
+import { apiUrl } from '../../api';
 import '../../css/Semesters.css';
 
 export default function Semesters({ user, onNotify }) {
@@ -17,7 +18,7 @@ export default function Semesters({ user, onNotify }) {
   const [year, setYear] = useState(new Date().getFullYear());
 
   const fetchData = async () => {
-    const res = await fetch('/api/data', {
+    const res = await fetch(apiUrl('/api/data'), {
       headers: { 'X-User-Id': String(user.id) },
     });
     const data = await res.json();
@@ -31,7 +32,7 @@ export default function Semesters({ user, onNotify }) {
   }, []);
 
   const addSemester = async (semester) => {
-    await fetch('/api/semesters', {
+    await fetch(apiUrl('/api/semesters'), {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -43,7 +44,7 @@ export default function Semesters({ user, onNotify }) {
   };
 
   const deleteSemester = async (id) => {
-    await fetch(`/api/semesters/${id}`, {
+    await fetch(apiUrl(`/api/semesters/${id}`), {
       method: 'DELETE',
       headers: { 'X-User-Id': String(user.id) },
     });

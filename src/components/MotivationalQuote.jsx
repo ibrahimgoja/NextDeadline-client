@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Quote } from 'lucide-react';
+import { apiUrl } from '../api';
 
 export default function MotivationalQuote({ userId }) {
   const [quote, setQuote] = useState(null);
@@ -10,7 +11,7 @@ export default function MotivationalQuote({ userId }) {
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch('/api/quotes/random', {
+      const res = await fetch(apiUrl('/api/quotes/random'), {
         headers: { 'X-User-Id': String(userId) },
       });
       if (!res.ok) {

@@ -3,6 +3,7 @@ import { useParams, Link, useNavigate } from 'react-router-dom';
 import { Button, Modal, Form } from 'react-bootstrap';
 import { matchId, formatDate } from '../../components/dateUtils';
 import StatusBadge from '../../components/StatusBadge';
+import { apiUrl } from '../../api';
 import '../../css/AssignmentDetails.css';
 
 export default function CourseDetails({ user, onNotify }) {
@@ -31,7 +32,7 @@ export default function CourseDetails({ user, onNotify }) {
   const [tDesc, setTDesc] = useState('');
 
   const fetchData = async () => {
-    const res = await fetch('/api/data', {
+    const res = await fetch(apiUrl('/api/data'), {
       headers: { 'X-User-Id': String(user.id) },
     });
     const data = await res.json();
@@ -48,7 +49,7 @@ export default function CourseDetails({ user, onNotify }) {
   }, []);
 
   const addAssignment = async (assignment) => {
-    await fetch('/api/assignments', {
+    await fetch(apiUrl('/api/assignments'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-User-Id': String(user.id) },
       body: JSON.stringify(assignment),
@@ -57,7 +58,7 @@ export default function CourseDetails({ user, onNotify }) {
   };
 
   const updateAssignment = async (id, updates) => {
-    await fetch(`/api/assignments/${id}`, {
+    await fetch(apiUrl(`/api/assignments/${id}`), {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json', 'X-User-Id': String(user.id) },
       body: JSON.stringify(updates),
@@ -66,7 +67,7 @@ export default function CourseDetails({ user, onNotify }) {
   };
 
   const addSlide = async (slide) => {
-    await fetch('/api/materials', {
+    await fetch(apiUrl('/api/materials'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-User-Id': String(user.id) },
       body: JSON.stringify(slide),
@@ -75,7 +76,7 @@ export default function CourseDetails({ user, onNotify }) {
   };
 
   const deleteSlide = async (id) => {
-    await fetch(`/api/materials/${id}`, {
+    await fetch(apiUrl(`/api/materials/${id}`), {
       method: 'DELETE',
       headers: { 'X-User-Id': String(user.id) },
     });
@@ -83,7 +84,7 @@ export default function CourseDetails({ user, onNotify }) {
   };
 
   const addTask = async (task) => {
-    await fetch('/api/tasks', {
+    await fetch(apiUrl('/api/tasks'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-User-Id': String(user.id) },
       body: JSON.stringify(task),
@@ -92,7 +93,7 @@ export default function CourseDetails({ user, onNotify }) {
   };
 
   const toggleTaskCompletion = async (taskId) => {
-    await fetch(`/api/tasks/${taskId}/toggle`, {
+    await fetch(apiUrl(`/api/tasks/${taskId}/toggle`), {
       method: 'PATCH',
       headers: { 'X-User-Id': String(user.id) },
     });

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Button, Modal, Form } from 'react-bootstrap';
 import { matchId } from '../../components/dateUtils';
 import InstructorCourseCard from '../../components/InstructorCourseCard';
+import { apiUrl } from '../../api';
 import '../../css/Semesters.css';
 
 const COLORS = ['#3B82F6', '#8B5CF6', '#EC4899', '#F59E0B', '#10B981', '#EF4444', '#6366F1', '#14B8A6'];
@@ -17,7 +18,7 @@ export default function Courses({ user, onNotify }) {
   const [color, setColor] = useState(COLORS[0]);
 
   const fetchData = async () => {
-    const res = await fetch('/api/data', {
+    const res = await fetch(apiUrl('/api/data'), {
       headers: { 'X-User-Id': String(user.id) },
     });
     const data = await res.json();
@@ -31,7 +32,7 @@ export default function Courses({ user, onNotify }) {
   }, []);
 
   const addCourse = async (course) => {
-    await fetch('/api/courses', {
+    await fetch(apiUrl('/api/courses'), {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -43,7 +44,7 @@ export default function Courses({ user, onNotify }) {
   };
 
   const deleteCourse = async (id) => {
-    await fetch(`/api/courses/${id}`, {
+    await fetch(apiUrl(`/api/courses/${id}`), {
       method: 'DELETE',
       headers: { 'X-User-Id': String(user.id) },
     });

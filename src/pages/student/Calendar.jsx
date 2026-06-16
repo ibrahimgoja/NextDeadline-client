@@ -5,6 +5,7 @@ import {
   formatDate, isAfter, isBefore, addDays, startOfMonth, endOfMonth,
   startOfWeek, endOfWeek, eachDayOfInterval, isSameMonth, addMonths, subMonths, isToday, matchId,
 } from '../../components/dateUtils';
+import { apiUrl } from '../../api';
 
 export default function Calendar({ user }) {
   const [assignments, setAssignments] = useState([]);
@@ -14,7 +15,7 @@ export default function Calendar({ user }) {
   const [currentMonth, setCurrentMonth] = useState(new Date());
 
   const fetchData = async () => {
-    const res = await fetch('/api/data', {
+    const res = await fetch(apiUrl('/api/data'), {
       headers: { 'X-User-Id': String(user.id) },
     });
     const data = await res.json();
