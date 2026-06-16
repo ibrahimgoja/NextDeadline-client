@@ -3,6 +3,7 @@ import InstructorStatCards from '../../components/InstructorStatCards';
 import InstructorUpcomingDeadlines from '../../components/InstructorUpcomingDeadlines';
 import InstructorRecentAssignments from '../../components/InstructorRecentAssignments';
 import InstructorMyCourses from '../../components/InstructorMyCourses';
+import MotivationalQuote from '../../components/MotivationalQuote';
 import { isAfter, isBefore, addDays, matchId } from '../../components/dateUtils';
 import '../../css/StudentDashboard.css';
 
@@ -88,6 +89,7 @@ export default function InstructorDashboard({ user }) {
         <h1>Instructor Dashboard</h1>
         <div className="greeting-subText">Manage your courses and track student progress</div>
       </div>
+      <MotivationalQuote userId={user.id} />
       <InstructorStatCards stats={stats} />
       <div className="deadlines-overall-container">
         <InstructorUpcomingDeadlines courses={courses} items={upcomingDeadlines} />

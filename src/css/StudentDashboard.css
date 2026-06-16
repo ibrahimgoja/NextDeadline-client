@@ -28,6 +28,70 @@
   font-weight: 400;
 }
 
+/* ===== MOTIVATIONAL QUOTE ===== */
+.motivational-quote-card {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(229, 231, 235, 0.9);
+  border-radius: 1rem;
+  padding: 1.25rem 1.5rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.motivational-quote-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.motivational-quote-refresh {
+  margin-left: auto;
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  background: transparent;
+  color: #2563eb;
+  border-radius: 0.5rem;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.motivational-quote-refresh:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.motivational-quote-text {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--text-primary, #111827);
+  font-style: italic;
+}
+
+.motivational-quote-author {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  font-style: normal;
+  font-weight: 500;
+}
+
+.motivational-quote-loading,
+.motivational-quote-error {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.motivational-quote-error {
+  color: #dc2626;
+}
+
 /* ===== STAT CARDS ===== */
 .stat-cards-container {
   display: grid;
