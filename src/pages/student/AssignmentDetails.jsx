@@ -4,6 +4,7 @@ import { Button, Modal, Form } from 'react-bootstrap';
 import { ArrowLeft, Calendar, Clock, CheckCircle2 } from 'lucide-react';
 import { matchId, formatDate, isPast, isValid } from '../../components/dateUtils';
 import StatusBadge from '../../components/StatusBadge';
+import { apiUrl } from '../../api';
 import '../../css/AssignmentDetails.css';
 
 const STATUSES = ['To Do', 'In Progress', 'Completed'];
@@ -21,7 +22,7 @@ export default function AssignmentDetails({ user, onNotify }) {
   const [aPoints, setAPoints] = useState('');
 
   const fetchData = async () => {
-    const res = await fetch('/api/data', {
+    const res = await fetch(apiUrl('/api/data'), {
       headers: { 'X-User-Id': String(user.id) },
     });
     const data = await res.json();
@@ -35,7 +36,7 @@ export default function AssignmentDetails({ user, onNotify }) {
   }, []);
 
   const updateAssignmentProgress = async (assignmentId, status) => {
-    await fetch(`/api/progress/${assignmentId}`, {
+    await fetch(apiUrl(`/api/progress/${assignmentId}`), {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json', 'X-User-Id': String(user.id) },
       body: JSON.stringify({ status }),
@@ -44,7 +45,7 @@ export default function AssignmentDetails({ user, onNotify }) {
   };
 
   const updateAssignment = async (assignmentId, updates) => {
-    await fetch(`/api/assignments/${assignmentId}`, {
+    await fetch(apiUrl(`/api/assignments/${assignmentId}`), {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json', 'X-User-Id': String(user.id) },
       body: JSON.stringify(updates),
@@ -53,7 +54,7 @@ export default function AssignmentDetails({ user, onNotify }) {
   };
 
   const deleteAssignment = async (assignmentId) => {
-    await fetch(`/api/assignments/${assignmentId}`, {
+    await fetch(apiUrl(`/api/assignments/${assignmentId}`), {
       method: 'DELETE',
       headers: { 'X-User-Id': String(user.id) },
     });

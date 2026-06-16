@@ -8,6 +8,7 @@ import OverallProgress from '../../components/OverallProgress';
 import CourseProgressSection from '../../components/CourseProgressSection';
 import RecentAssignments from '../../components/RecentAssignments';
 import MotivationalQuote from '../../components/MotivationalQuote';
+import { apiUrl } from '../../api';
 import '../../css/StudentDashboard.css';
 
 export default function StudentDashboard({ user }) {
@@ -19,7 +20,7 @@ export default function StudentDashboard({ user }) {
   const [taskProgress, setTaskProgress] = useState([]);
 
   const fetchData = async () => {
-    const res = await fetch('/api/data', {
+    const res = await fetch(apiUrl('/api/data'), {
       headers: { 'X-User-Id': String(user.id) },
     });
     const data = await res.json();

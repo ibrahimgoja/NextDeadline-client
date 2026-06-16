@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Form, Button, Alert } from 'react-bootstrap';
 import { AlertCircle } from 'lucide-react';
+import { apiUrl } from '../api';
 
 export default function LoginForm({ onLogin }) {
   const navigate = useNavigate();
@@ -15,7 +16,7 @@ export default function LoginForm({ onLogin }) {
     setError('');
     setLoading(true);
     try {
-      const res = await fetch('/api/auth/login', {
+      const res = await fetch(apiUrl('/api/auth/login'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password }),

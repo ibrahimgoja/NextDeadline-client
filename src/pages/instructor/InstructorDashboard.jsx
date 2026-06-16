@@ -5,6 +5,7 @@ import InstructorRecentAssignments from '../../components/InstructorRecentAssign
 import InstructorMyCourses from '../../components/InstructorMyCourses';
 import MotivationalQuote from '../../components/MotivationalQuote';
 import { isAfter, isBefore, addDays, matchId } from '../../components/dateUtils';
+import { apiUrl } from '../../api';
 import '../../css/StudentDashboard.css';
 
 export default function InstructorDashboard({ user }) {
@@ -14,7 +15,7 @@ export default function InstructorDashboard({ user }) {
   const [enrollments, setEnrollments] = useState([]);
 
   const fetchData = async () => {
-    const res = await fetch('/api/data', {
+    const res = await fetch(apiUrl('/api/data'), {
       headers: { 'X-User-Id': String(user.id) },
     });
     const data = await res.json();
